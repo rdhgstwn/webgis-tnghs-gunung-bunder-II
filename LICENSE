@@ -26,6 +26,8 @@ Note on Third-Party Data and Assets:
 - Official zoning boundary data (data/zonasi.geojson) and park emblem
   (assets/images/logo-tnghs.png) are attributed to Balai Taman Nasional
   Gunung Halimun Salak (TNGHS).
+- Academic faculty emblem (assets/images/LOGO_UIKA-FT.png) is attributed to
+  Fakultas Teknik, Universitas Ibn Khaldun (UIKA) Bogor.
 - Basemap tiles are served by OpenStreetMap contributors, OpenTopoMap, and
   Esri World Imagery under their respective terms of use.
 - Third-party libraries under vendor/ (Leaflet and Leaflet.markercluster)

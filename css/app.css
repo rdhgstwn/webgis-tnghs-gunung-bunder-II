@@ -155,22 +155,18 @@ a:hover {
   transform: scale(0.98);
 }
 
-.pill-logo {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--surface-subtle);
-  display: flex;
+.pill-logos {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  overflow: hidden;
+  gap: 4px;
   flex: 0 0 auto;
 }
 
-.pill-logo img {
-  width: 26px;
-  height: 26px;
+.pill-logos img {
+  width: 22px;
+  height: 22px;
   object-fit: contain;
+  display: block;
 }
 
 .pill-ico {
@@ -253,15 +249,23 @@ a:hover {
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
 }
 
+.brand-logos {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
 .brand-logo {
-  width: 34px;
-  height: 34px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   flex: 0 0 auto;
+  display: block;
 }
 
 .brand-copy {
@@ -270,7 +274,7 @@ a:hover {
 
 .brand-copy h1 {
   margin: 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -1885,8 +1889,13 @@ a:hover {
   }
 
   .floating-pill {
-    gap: 6px;
-    padding: 5px 9px 5px 6px;
+    gap: 5px;
+    padding: 5px 8px 5px 6px;
+  }
+
+  .pill-logos img {
+    width: 19px;
+    height: 19px;
   }
 
   .bm-btn {

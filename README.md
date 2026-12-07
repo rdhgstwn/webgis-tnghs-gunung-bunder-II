@@ -55,6 +55,7 @@ Lalu buka `http://localhost:8080` di browser. Anda juga dapat menjalankan proyek
 ```text
 .
 ├── index.html
+├── vercel.json                  # Header keamanan dan cache statis Vercel
 ├── css/
 │   └── app.css                  # Gaya antarmuka responsif dan komponen peta
 ├── js/
@@ -68,6 +69,7 @@ Lalu buka `http://localhost:8080` di browser. Anda juga dapat menjalankan proyek
 ├── assets/
 │   └── images/
 │       ├── logo-tnghs.png       # Logo kawasan TNGHS
+│       ├── LOGO_UIKA-FT.png     # Logo Fakultas Teknik UIKA Bogor
 │       ├── preview.png          # Pratinjau Open Graph & README
 │       ├── wisata/              # 23 foto objek wisata
 │       ├── penginapan/          # 27 foto penginapan
