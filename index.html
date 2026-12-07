@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Wisata &amp; Jalur Trekking Gunung Bunder II | TNGHS</title>
+  <meta name="description" content="WebGIS interaktif sebaran 23 objek wisata, 27 penginapan, jalur trekking, dan zonasi kawasan Blok Gunung Bunder II, Taman Nasional Gunung Halimun Salak (Data KP 2023).">
+  <meta name="theme-color" content="#1d5c42">
+  <link rel="canonical" href="https://webgis-tnghs-gunung-bunder-ii.vercel.app/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://webgis-tnghs-gunung-bunder-ii.vercel.app/">
+  <meta property="og:site_name" content="WebGIS TNGHS Gunung Bunder II">
+  <meta property="og:title" content="Peta Wisata &amp; Jalur Trekking Gunung Bunder II | TNGHS">
+  <meta property="og:description" content="WebGIS interaktif sebaran objek wisata, penginapan, jalur trekking, dan zonasi Blok Gunung Bunder II, TNGHS (Data KP 2023).">
+  <meta property="og:image" content="https://webgis-tnghs-gunung-bunder-ii.vercel.app/assets/images/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tampilan WebGIS Interaktif Blok Gunung Bunder II, Taman Nasional Gunung Halimun Salak">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://webgis-tnghs-gunung-bunder-ii.vercel.app/">
+  <meta name="twitter:title" content="Peta Wisata &amp; Jalur Trekking Gunung Bunder II | TNGHS">
+  <meta name="twitter:description" content="WebGIS interaktif sebaran objek wisata, penginapan, jalur trekking, dan zonasi Blok Gunung Bunder II, TNGHS.">
+  <meta name="twitter:image" content="https://webgis-tnghs-gunung-bunder-ii.vercel.app/assets/images/preview.png">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+
+  <!-- Self-hosted Leaflet 1.9.4 + MarkerCluster 1.5.3 -->
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Full-bleed Map Canvas -->
+    <main id="map-stage" aria-label="Peta interaktif Blok Gunung Bunder II">
+      <div id="map"></div>
+    </main>
+
+    <!-- Desktop collapsed-panel trigger -->
+    <button type="button" id="btn-open-panel" class="floating-pill" hidden aria-label="Buka panel jelajah">
+      <span class="pill-logo"><img src="assets/images/logo-tnghs.png" alt=""></span>
+      <span class="pill-label">Jelajah Peta</span>
+      <span class="pill-ico" data-icon="panelLeftOpen" data-size="16"></span>
+    </button>
+
+    <!-- Mobile compact top bar -->
+    <div id="mobile-bar">
+      <button type="button" id="btn-mobile-drawer" class="floating-pill" aria-label="Buka panel jelajah dan layer">
+        <span class="pill-logo"><img src="assets/images/logo-tnghs.png" alt=""></span>
+        <span class="pill-text">
+          <strong>Gunung Bunder II</strong>
+          <span>Jelajah &amp; Layer</span>
+        </span>
+        <span class="pill-ico" data-icon="menu" data-size="17"></span>
+      </button>
+    </div>
+
+    <!-- Mobile backdrop scrim -->
+    <div id="explorer-scrim" aria-hidden="true"></div>
+
+    <!-- Floating Left Explorer Panel -->
+    <aside id="explorer" aria-label="Panel jelajah, layer, dan informasi peta">
+      <header class="explorer-head">
+        <div class="brand">
+          <img class="brand-logo" src="assets/images/logo-tnghs.png" alt="Logo Taman Nasional Gunung Halimun Salak">
+          <div class="brand-copy">
+            <h1>Peta Wisata Gunung Bunder II</h1>
+            <p>TNGHS &middot; <span class="archive-pill">Arsip Data KP 2023</span></p>
+          </div>
+        </div>
+        <button type="button" id="btn-collapse-panel" class="icon-btn desktop-only" title="Sembunyikan panel" aria-label="Sembunyikan panel">
+          <span data-icon="panelLeftClose" data-size="17"></span>
+        </button>
+        <button type="button" id="btn-mobile-close" class="icon-btn mobile-only" title="Tutup panel" aria-label="Tutup panel">
+          <span data-icon="x" data-size="18"></span>
+        </button>
+      </header>
+
+      <!-- Global Search -->
+      <div class="search-wrap">
+        <span class="search-ico" data-icon="search" data-size="15"></span>
+        <input
+          type="search"
+          id="search-input"
+          placeholder="Cari wisata, penginapan, atau titik jalur..."
+          autocomplete="off"
+          aria-label="Cari lokasi di peta"
+        >
+        <kbd id="search-hint" class="kbd-hint" aria-hidden="true">/</kbd>
+        <button type="button" id="search-clear" class="search-clear" hidden aria-label="Hapus kata kunci">
+          <span data-icon="x" data-size="14"></span>
+        </button>
+      </div>
+
+      <!-- Primary 3-Tab Navigation -->
+      <nav class="nav-tabs" role="tablist" aria-label="Menu utama panel">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="pane-explore" data-tab="explore">
+          <span data-icon="compass" data-size="15"></span>
+          <span>Jelajah</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="pane-layers" data-tab="layers">
+          <span data-icon="layers" data-size="15"></span>
+          <span>Layer</span>
+        </button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="pane-info" data-tab="info">
+          <span data-icon="info" data-size="15"></span>
+          <span>Info</span>
+        </button>
+      </nav>
+
+      <!-- Scrollable Tab Content -->
+      <div class="explorer-body">
+        <!-- Pane 1: Explore -->
+        <div id="pane-explore" class="tab-pane is-active" role="tabpanel">
+          <div id="category-pills" class="category-pills" role="group" aria-label="Kategori titik lokasi"></div>
+          <div id="sub-filters" class="sub-filters" role="group" aria-label="Filter lanjutan"></div>
+          <div class="list-status" id="poi-count-label">Memuat data lokasi...</div>
+          <div id="poi-list" class="poi-list">
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+            <div class="skeleton-row"></div>
+          </div>
+        </div>
+
+        <!-- Pane 2: Layers -->
+        <div id="pane-layers" class="tab-pane" role="tabpanel">
+          <p class="pane-lead">Atur lapisan spasial yang tampil di peta. Garis kontur dimuat otomatis saat diaktifkan.</p>
+          <div id="layer-groups" class="layer-groups"></div>
+        </div>
+
+        <!-- Pane 3: Info -->
+        <div id="pane-info" class="tab-pane" role="tabpanel">
+          <section class="info-section">
+            <h2>Ringkasan Kawasan</h2>
+            <p>WebGIS ini memetakan sebaran objek wisata alam, fasilitas penginapan, jalur trekking, sungai, jalan akses, serta zonasi kawasan di <strong>Blok Gunung Bunder II</strong>, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS), Kabupaten Bogor.</p>
+          </section>
+
+          <section class="info-section">
+            <h2>Statistik Data Terpetakan</h2>
+            <div id="info-stats" class="stat-grid"></div>
+          </section>
+
+          <section class="info-section">
+            <h2>Rincian Zonasi TNGHS</h2>
+            <div id="info-zonasi" class="zonasi-stat-list"></div>
+          </section>
+
+          <section class="info-section">
+            <div class="disclaimer-box">
+              <div class="disclaimer-head">
+                <span data-icon="alertCircle" data-size="16"></span>
+                <h3>Catatan Arsip Kerja Praktik (2023)</h3>
+              </div>
+              <p>Proyek ini merupakan dokumentasi WebGIS hasil Kerja Praktik tahun 2023 dan bersifat independen (bukan portal resmi Balai TNGHS). Tarif tiket masuk maupun penginapan merupakan data survei 2023 sebagai estimasi awal dan dapat berubah sewaktu-waktu.</p>
+              <p>Untuk menjaga privasi, nomor telepon penginapan dari survei lama tidak dipublikasikan. Gunakan tombol <strong>Buka di Google Maps</strong> pada detail lokasi untuk mengecek rute dan informasi terkini.</p>
+            </div>
+          </section>
+
+          <footer class="info-footer">
+            <p>Dikembangkan oleh <a href="https://github.com/rdhgstwn" target="_blank" rel="noopener noreferrer">rdhgstwn</a> &middot; Data spasial diolah dengan QGIS &middot; Ditenagai Leaflet 1.9.4</p>
+            <p>Basemap: OpenTopoMap, Esri World Imagery, OpenStreetMap.</p>
+          </footer>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Slide-Over Detail Sheet (Desktop) / Bottom Sheet (Mobile) -->
+    <section id="detail-sheet" aria-label="Detail lokasi terpilih" aria-hidden="true">
+      <div class="sheet-handle" aria-hidden="true"><span></span></div>
+      <div id="detail-content"></div>
+    </section>
+
+    <!-- Top-Right Controls: Basemap + Legend -->
+    <div id="top-right-controls">
+      <div id="basemap-switch" class="segmented-control" role="group" aria-label="Pilih peta dasar"></div>
+      <div id="map-legend" class="legend-panel">
+        <button type="button" id="btn-legend-toggle" class="legend-trigger" aria-expanded="false">
+          <span data-icon="list" data-size="14"></span>
+          <span>Legenda</span>
+          <span class="legend-chev" data-icon="chevronDown" data-size="14"></span>
+        </button>
+        <div id="legend-body" class="legend-body"></div>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Vertical Map Toolbar -->
+    <div id="map-toolbar" role="toolbar" aria-label="Kontrol peta">
+      <div class="tool-group">
+        <button type="button" id="btn-zoom-in" class="tool-btn" title="Perbesar peta" aria-label="Perbesar peta">
+          <span data-icon="plus" data-size="17"></span>
+        </button>
+        <button type="button" id="btn-zoom-out" class="tool-btn" title="Perkecil peta" aria-label="Perkecil peta">
+          <span data-icon="minus" data-size="17"></span>
+        </button>
+      </div>
+      <div class="tool-group">
+        <button type="button" id="btn-reset-view" class="tool-btn" title="Reset tampilan ke Gunung Bunder II" aria-label="Reset tampilan ke Gunung Bunder II">
+          <span data-icon="home" data-size="16"></span>
+        </button>
+        <button type="button" id="btn-locate" class="tool-btn" title="Temukan lokasi saya" aria-label="Temukan lokasi saya">
+          <span data-icon="locate" data-size="17"></span>
+        </button>
+        <button type="button" id="btn-fullscreen" class="tool-btn" title="Layar penuh" aria-label="Layar penuh">
+          <span data-icon="maximize" data-size="16"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Cursor Coordinates Readout (Desktop) -->
+    <div id="cursor-coords" class="coords-pill" aria-hidden="true">-6.69600, 106.69200</div>
+
+    <!-- Non-blocking Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="vendor/markercluster/leaflet.markercluster.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
