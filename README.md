@@ -1,5 +1,10 @@
 # Peta Wisata Interaktif TNGHS: Blok Gunung Bunder II
 
+![Leaflet](https://img.shields.io/badge/Leaflet-1.9.4-199900?style=flat-square&logo=leaflet&logoColor=white)
+![Data](https://img.shields.io/badge/Data-GeoJSON-2D6A4F?style=flat-square)
+![Build](https://img.shields.io/badge/Architecture-Zero--Build%20ES%20Modules-1F5C7D?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
+
 WebGIS statis untuk menampilkan sebaran objek wisata alam, fasilitas penginapan, jalur trekking, dan zonasi kawasan di **Blok Gunung Bunder II, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS)**, Kabupaten Bogor, Jawa Barat.
 
 **[Buka Live Demo](https://webgis-tnghs-gunung-bunder-ii.vercel.app/)**
