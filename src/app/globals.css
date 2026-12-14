@@ -182,11 +182,12 @@ html.dark .glass-nav {
 }
 
 .maplibregl-ctrl-bottom-right {
-  bottom: 4px !important;
-  right: 8px !important;
+  bottom: 10px !important;
+  right: 12px !important;
 }
 
 .maplibregl-ctrl-attrib {
+  margin: 0 !important;
   background: var(--glass-bg) !important;
   backdrop-filter: blur(12px);
   color: var(--ink-subtle) !important;
@@ -371,6 +372,12 @@ html.dark .ml-trail-pin.is-seribu {
 
 .ml-cluster-pin.cluster-titik {
   --cluster-ring: var(--cat-trail);
+}
+
+.ml-photo-pin,
+.ml-trail-pin,
+.ml-cluster-pin {
+  opacity: 1 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

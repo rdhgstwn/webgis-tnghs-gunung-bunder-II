@@ -253,11 +253,11 @@ export function MapHudControls({
         )}
       </div>
 
-      {/* Bottom-Right Vertical Liquid-Glass Map Toolbar (with Live Rotating Compass) */}
+      {/* Bottom-Right Vertical Liquid-Glass Map Toolbar (clean breathing gap above attribution pill) */}
       <div
         role="toolbar"
         aria-label="Map controls"
-        className="fixed bottom-9 right-3 z-20 flex flex-col gap-2 sm:right-3.5"
+        className="fixed bottom-[60px] right-3 z-20 flex flex-col gap-2 sm:right-3.5"
       >
         <div className="glass-nav flex flex-col gap-0.5 rounded-full p-1">
           <button
