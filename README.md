@@ -1,4 +1,4 @@
-# Peta Wisata 3D Interaktif TNGHS: Blok Gunung Bunder II
+# Peta Wisata 2D/3D Interaktif TNGHS: Blok Gunung Bunder II
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-0b0b0c?style=flat-square&logo=next.js&logoColor=white)
 ![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-v5_3D-2e6b53?style=flat-square&logo=maplibre&logoColor=white)
@@ -6,26 +6,27 @@
 ![Data](https://img.shields.io/badge/Data-GeoJSON-78716c?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-0b0b0c?style=flat-square)
 
-WebGIS 3D interaktif berbasis **Next.js 16 + MapLibre GL JS v5** untuk menjelajahi sebaran objek wisata alam, penginapan, jalur trekking, dan zonasi kawasan di **Blok Gunung Bunder II, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS)**, Kabupaten Bogor, Jawa Barat.
+WebGIS 2D/3D interaktif berbasis **Next.js 16 + MapLibre GL JS v5** untuk menjelajahi sebaran objek wisata alam, penginapan, jalur trekking, dan zonasi kawasan di **Blok Gunung Bunder II, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS)**, Kabupaten Bogor, Jawa Barat.
 
-**[Buka Live Demo](https://webgis-tnghs-gunung-bunder-ii.vercel.app/)** · **[Website Personal (rdhgstwn.dev)](https://rdhgstwn.dev)**
+**[Buka Live Demo](https://webgis-tnghs-gunung-bunder-ii.vercel.app/)** · **[Website Personal (rdhgstwn.vercel.app)](https://rdhgstwn.vercel.app)**
 
-![Pratinjau WebGIS 3D TNGHS Blok Gunung Bunder II](public/assets/images/preview.png)
+![Pratinjau WebGIS 2D/3D TNGHS Blok Gunung Bunder II](public/assets/images/preview.png)
 
 ## Latar Belakang & Catatan Arsip
 
-* **Asal Data:** Proyek ini mendokumentasikan hasil **Kerja Praktik (KP) tahun 2023** yang diolah dari data survei lapangan dan QGIS menjadi aplikasi WebGIS 3D interaktif.
+* **Asal Data:** Proyek ini mendokumentasikan hasil **Kerja Praktik (KP) tahun 2023** yang diolah dari data survei lapangan (*Avenza Maps*) dan **QGIS**, lalu dimodernisasi pada 2026 menjadi aplikasi WebGIS 2D/3D berbasis Next.js 16 dan MapLibre GL v5.
 * **Status Independen:** Repositori ini merupakan arsip dan portofolio pribadi, bukan portal operasional resmi Balai Taman Nasional Gunung Halimun Salak.
 * **Estimasi Tarif (2023):** Informasi HTM wisata dan tarif penginapan mengacu pada pendataan tahun 2023. Gunakan sebagai referensi awal karena tarif di lapangan dapat berubah sewaktu-waktu.
 * **Privasi Kontak:** Nomor telepon penginapan dari hasil survei lama sengaja dihapus dari repositori publik ini. Pengunjung dapat memakai tombol **Buka di Google Maps** pada panel detail lokasi untuk melihat rute, ulasan, dan kontak aktif terbaru.
 
 ## Fitur Utama
 
-* **Real 3D Terrain Gunung Salak (MapLibre GL v5):** Memanfaatkan *WebGL Vector Tiles* 60fps (**OpenFreeMap Positron**) dan data elevasi **AWS Terrarium DEM** gratis tanpa API key — mendukung toggle **`2D / 3D`**, kemiringan kamera (*pitch*), rotasi 360° dengan kompas hidup, serta pembacaan elevasi kursor (*mdpl*) secara langsung.
-* **Design System 1:1 dengan `rdhgstwn.dev`:** Dibangun dengan stack yang sama persis (**Next.js 16 + React 19 + TypeScript + Tailwind CSS v4 + Motion v15 + Lucide React**), menampilkan *Top Full-Width Floating Liquid-Glass Capsule*, animasi *spring pill* (`layoutId`), palet *Warm Alabaster* (Light) & *Matte Obsidian* (Dark), serta tipografi **Bricolage Grotesque + Geist + Geist Mono**.
+* **Default 2D Tajam + Mode 3D Gunung Salak On-Demand (MapLibre GL v5):** Terbuka cepat dalam mode **2D** beresolusi tinggi (*OpenFreeMap Positron Vector 60fps*), dengan tombol **`2D / 3D`** di header untuk mengaktifkan relief 3D **AWS Terrarium DEM** gratis tanpa API key, kompas hidup, dan pembacaan elevasi kursor (*mdpl*).
+* **Design System 1:1 dengan Website Personal (`rdhgstwn.vercel.app`):** Stack identik (**Next.js 16 + React 19 + TypeScript + Tailwind CSS v4 + Motion v15 + Lucide React**), *Top Full-Width Floating Liquid-Glass Capsule*, *spring pill* (`layoutId`), palet *Warm Alabaster* (Light) & *Matte Obsidian* (Dark), favicon SVG (`src/app/icon.svg`), serta tipografi **Bricolage Grotesque + Geist + Geist Mono**.
 * **Light & Dark Mode + 4 Basemap Adaptif:** Pengalih tema tersinkronisasi otomatis antara **Minimal** (*OpenFreeMap Vector*) dan **Gelap** (*Esri Dark Gray Canvas*), dilengkapi **Topografi** (*Esri World Topo*) dan **Satelit** (*Esri World Imagery*).
-* **Bilingual (`ID / EN`):** Pengalih bahasa antarmuka instan (tersimpan di `localStorage` dan mendukung `?lang=id|en` serta `?theme=light|dark`).
+* **Antarmuka Bilingual (`ID / EN`):** Switcher bahasa instan (tersimpan di `localStorage` dan mendukung query `?lang=id|en` serta `?theme=light|dark`).
 * **Unified Explorer/Detail Panel & Spring Bottom Sheet:** Pencarian lintas kategori (`/` atau `Cmd+K`), filter kategori & sub-filter, slider transparansi zonasi, lazy-loading garis kontur, tampilan detail menyatu di desktop (`← Kembali ke daftar`), serta *spring drag-to-dismiss bottom sheet* di ponsel dengan deep link (`#wisata-07`).
+* **Keamanan & Performa Produksi:** Dikonfigurasi pada Vercel region **Singapore (`sin1`)**, Node 24 LTS, Fluid Compute, *Protected Sourcemaps*, dan HTTP security headers via `vercel.json`.
 
 ## Daftar Layer Spasial (`public/data/`)
 
@@ -64,15 +65,17 @@ npm run start
 .
 ├── package.json                 # Next.js 16, React 19, Tailwind v4, Motion, MapLibre GL v5
 ├── next.config.ts
-├── vercel.json                  # Header keamanan dan cache statis Vercel
+├── vercel.json                  # Next.js preset, security headers & cache control
+├── LICENSE                      # Lisensi MIT + atribusi data pihak ketiga
 ├── src/
 │   ├── app/
-│   │   ├── globals.css          # Design tokens Light/Dark 1:1 rdhgstwn.dev & styling MapLibre
+│   │   ├── globals.css          # Design tokens Light/Dark 1:1 & styling MapLibre
 │   │   ├── layout.tsx           # next/font (Bricolage Grotesque, Geist, Geist Mono) & SEO
-│   │   └── page.tsx             # Entry point WebGIS 3D
+│   │   ├── icon.svg             # Favicon SVG modern bergaya rdhgstwn
+│   │   └── page.tsx             # Entry point WebGIS 2D/3D
 │   ├── components/
 │   │   ├── WebGISApp.tsx        # State orchestrator, hash routing, shortcuts & lazy loader
-│   │   ├── MapCanvas3D.tsx      # Engine MapLibre GL v5 (3D DEM, sky, vector layers, clusters)
+│   │   ├── MapCanvas3D.tsx      # Engine MapLibre GL v5 (2D/3D DEM, vector layers, clusters)
 │   │   ├── TopGlassHeader.tsx   # Floating full-width liquid-glass capsule (1:1 SiteHeader)
 │   │   ├── ExplorerPanel.tsx    # Floating Explorer, Layer Manager, Info & Desktop Detail View
 │   │   ├── MobileBottomSheet.tsx# Spring drag-to-dismiss bottom sheet
@@ -92,12 +95,12 @@ npm run start
 ## Teknologi
 
 * **Framework & UI:** [Next.js 16](https://nextjs.org/), [React 19](https://react.dev/), TypeScript, [Tailwind CSS v4](https://tailwindcss.com/), [Motion](https://motion.dev/), [Lucide React](https://lucide.dev/)
-* **Peta 3D & GIS:** [MapLibre GL JS v5](https://maplibre.org/), GeoJSON, QGIS
+* **Peta 2D/3D & GIS:** [MapLibre GL JS v5](https://maplibre.org/), GeoJSON, QGIS
 * **Tipografi:** [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Geist](https://fonts.google.com/specimen/Geist), dan [Geist Mono](https://fonts.google.com/specimen/Geist+Mono) (via `next/font/google`)
 * **Basemap & Elevasi:** OpenFreeMap Positron Vector, AWS Terrarium 3D DEM, Esri Dark Gray Canvas, Esri World Topo, dan Esri World Imagery
 
 ## Atribusi & Lisensi
 
 * **Kode sumber** proyek ini dirilis di bawah [Lisensi MIT](LICENSE).
-* **Data spasial & peta dasar** tetap mengikuti atribusi penyedia aslinya: Balai Taman Nasional Gunung Halimun Salak (data zonasi kawasan), OpenStreetMap / OpenFreeMap, AWS Terrain Tiles, dan Esri.
-* Dikembangkan oleh [Ridho Gustiawan](https://rdhgstwn.dev) ([@rdhgstwn](https://github.com/rdhgstwn)).
+* **Data spasial & peta dasar** mengikuti atribusi penyedia aslinya: Balai Taman Nasional Gunung Halimun Salak (zonasi kawasan), OpenStreetMap / OpenFreeMap, AWS Terrain Tiles, dan Esri.
+* Dikembangkan oleh [Ridho Gustiawan](https://rdhgstwn.vercel.app) ([@rdhgstwn](https://github.com/rdhgstwn)).
