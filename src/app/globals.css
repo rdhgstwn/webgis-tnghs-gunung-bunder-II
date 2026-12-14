@@ -2,55 +2,55 @@
 @import "maplibre-gl/dist/maplibre-gl.css";
 
 :root {
-  --bg: #faf9f7;
-  --surface: #f2f0ec;
-  --surface-subtle: #e7e4de;
-  --ink: #0b0b0c;
-  --ink-muted: #52504c;
-  --ink-subtle: #78716c;
-  --stone: #78716c;
-  --stone-soft: #a8a29e;
-  --border: rgba(11, 11, 12, 0.1);
-  --border-strong: rgba(11, 11, 12, 0.22);
-  --glass-bg: rgba(250, 249, 247, 0.82);
-  --glass-solid: rgba(250, 249, 247, 0.96);
-  --glass-border: rgba(11, 11, 12, 0.09);
-  --glass-highlight: rgba(255, 255, 255, 0.86);
-  --live: #16a34a;
-  --star: #d97706;
-  --cat-wisata: #2e6b53;
-  --cat-stay: #3f6b8a;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-subtle: #e8e8ed;
+  --ink: #1d1d1f;
+  --ink-muted: #515154;
+  --ink-subtle: #6e6e73;
+  --stone: #6e6e73;
+  --stone-soft: #86868b;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-solid: rgba(255, 255, 255, 0.96);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-highlight: rgba(255, 255, 255, 0.94);
+  --live: #047857;
+  --star: #b45309;
+  --cat-wisata: #047857;
+  --cat-stay: #1d4ed8;
   --cat-trail: #c2593a;
-  --map-canvas: #efede8;
-  --warn-bg: rgba(217, 119, 6, 0.08);
-  --warn-border: rgba(217, 119, 6, 0.24);
+  --map-canvas: #f5f5f7;
+  --warn-bg: rgba(180, 83, 9, 0.08);
+  --warn-border: rgba(180, 83, 9, 0.24);
   --warn-ink: #854d0e;
 }
 
 html.dark {
-  --bg: #0a0a0b;
-  --surface: #131315;
-  --surface-subtle: #1d1d20;
-  --ink: #f5f4f0;
-  --ink-muted: #b5b0a8;
-  --ink-subtle: #8a847c;
-  --stone: #a8a29e;
-  --stone-soft: #78716c;
-  --border: rgba(245, 244, 240, 0.11);
-  --border-strong: rgba(245, 244, 240, 0.24);
-  --glass-bg: rgba(14, 14, 16, 0.82);
-  --glass-solid: rgba(14, 14, 16, 0.96);
-  --glass-border: rgba(245, 244, 240, 0.12);
+  --bg: #0a0a0c;
+  --surface: #161618;
+  --surface-subtle: #222226;
+  --ink: #f5f5f7;
+  --ink-muted: #a1a1a6;
+  --ink-subtle: #86868b;
+  --stone: #a1a1a6;
+  --stone-soft: #6e6e73;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --glass-bg: rgba(22, 22, 24, 0.82);
+  --glass-solid: rgba(22, 22, 24, 0.96);
+  --glass-border: rgba(255, 255, 255, 0.12);
   --glass-highlight: rgba(255, 255, 255, 0.14);
-  --live: #22c55e;
-  --star: #f59e0b;
-  --cat-wisata: #4ade80;
-  --cat-stay: #60a5fa;
-  --cat-trail: #fb923c;
-  --map-canvas: #0f1012;
-  --warn-bg: rgba(245, 158, 11, 0.1);
-  --warn-border: rgba(245, 158, 11, 0.26);
-  --warn-ink: #fbbf24;
+  --live: #10b981;
+  --star: #d97706;
+  --cat-wisata: #10b981;
+  --cat-stay: #3b82f6;
+  --cat-trail: #ea580c;
+  --map-canvas: #0a0a0c;
+  --warn-bg: rgba(217, 119, 6, 0.12);
+  --warn-border: rgba(217, 119, 6, 0.28);
+  --warn-ink: #f59e0b;
 }
 
 @theme inline {
@@ -114,14 +114,14 @@ html.dark {
   font-variant-numeric: tabular-nums;
 }
 
-/* Liquid-glass surface 1:1 with rdhgstwn.dev .glass-nav */
+/* Liquid-glass surface 1:1 with rdhgstwn.dev .glass-nav (Graphite Pro) */
 .glass-nav {
   background: var(--glass-bg);
-  backdrop-filter: blur(22px) saturate(160%);
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--glass-border);
   box-shadow:
-    0 16px 38px -16px rgba(11, 11, 12, 0.22),
+    0 16px 38px -16px rgba(0, 0, 0, 0.16),
     inset 0 1px 0 var(--glass-highlight);
 }
 
@@ -133,11 +133,11 @@ html.dark .glass-nav {
 
 .glass-solid {
   background: var(--glass-solid);
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid var(--glass-border);
   box-shadow:
-    0 24px 52px -16px rgba(11, 11, 12, 0.28),
+    0 24px 52px -16px rgba(0, 0, 0, 0.22),
     inset 0 1px 0 var(--glass-highlight);
 }
 
@@ -319,7 +319,7 @@ html.dark .glass-nav {
 }
 
 html.dark .ml-trail-pin {
-  color: #0a0a0b;
+  color: #0a0a0c;
 }
 
 html.dark .ml-trail-pin.is-seribu {

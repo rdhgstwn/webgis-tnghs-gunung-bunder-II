@@ -57,7 +57,7 @@ function applyTheme(next: Theme) {
   }
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", next === "dark" ? "#0a0a0b" : "#faf9f7");
+    meta.setAttribute("content", next === "dark" ? "#0a0a0c" : "#ffffff");
   }
 }
 

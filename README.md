@@ -1,10 +1,13 @@
 # Peta Wisata 2D/3D Interaktif TNGHS: Blok Gunung Bunder II
 
-![Next.js](https://img.shields.io/badge/Next.js-16-0b0b0c?style=flat-square&logo=next.js&logoColor=white)
-![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-v5_3D-2e6b53?style=flat-square&logo=maplibre&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)
-![Data](https://img.shields.io/badge/Data-GeoJSON-78716c?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-0b0b0c?style=flat-square)
+<p>
+  <img src="https://img.shields.io/badge/Next.js_16-000000?style=flat&logo=nextdotjs&logoColor=FFFFFF" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/MapLibre_GL_v5_3D-396CB2?style=flat&logo=maplibre&logoColor=FFFFFF" alt="MapLibre GL v5 3D" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=FFFFFF" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat&logo=tailwindcss&logoColor=FFFFFF" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/GeoJSON-047857?style=flat" alt="GeoJSON" />
+  <img src="https://img.shields.io/badge/License-MIT-334155?style=flat" alt="MIT License" />
+</p>
 
 WebGIS 2D/3D interaktif berbasis **Next.js 16 + MapLibre GL JS v5** untuk menjelajahi sebaran objek wisata alam, penginapan, jalur trekking, dan zonasi kawasan di **Blok Gunung Bunder II, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS)**, Kabupaten Bogor, Jawa Barat.
 
@@ -22,7 +25,7 @@ WebGIS 2D/3D interaktif berbasis **Next.js 16 + MapLibre GL JS v5** untuk menjel
 ## Fitur Utama
 
 * **Default 2D Tajam + Mode 3D Gunung Salak On-Demand (MapLibre GL v5):** Terbuka cepat dalam mode **2D** beresolusi tinggi (*OpenFreeMap Positron Vector 60fps*), dengan tombol **`2D / 3D`** di header untuk mengaktifkan relief 3D **AWS Terrarium DEM** gratis tanpa API key, kompas hidup, dan pembacaan elevasi kursor (*mdpl*).
-* **Design System 1:1 dengan Website Personal (`rdhgstwn.vercel.app`):** Stack identik (**Next.js 16 + React 19 + TypeScript + Tailwind CSS v4 + Motion v15 + Lucide React**), *Top Full-Width Floating Liquid-Glass Capsule*, *spring pill* (`layoutId`), palet *Warm Alabaster* (Light) & *Matte Obsidian* (Dark), favicon SVG (`src/app/icon.svg`), serta tipografi **Bricolage Grotesque + Geist + Geist Mono**.
+* **Design System 1:1 dengan Website Personal (`rdhgstwn.vercel.app`):** Stack identik (**Next.js 16 + React 19 + TypeScript + Tailwind CSS v4 + Motion v15 + Lucide React**), *Top Full-Width Floating Liquid-Glass Capsule*, *spring pill* (`layoutId`), palet **Graphite Pro** (*Pure Clean White* `#FFFFFF` & *Space Graphite* `#0A0A0C`) dengan warna kartografi tegas untuk wisata/penginapan/jalur, favicon SVG (`src/app/icon.svg`), serta tipografi **Bricolage Grotesque + Geist + Geist Mono**.
 * **Light & Dark Mode + 4 Basemap Adaptif:** Pengalih tema tersinkronisasi otomatis antara **Minimal** (*OpenFreeMap Vector*) dan **Gelap** (*Esri Dark Gray Canvas*), dilengkapi **Topografi** (*Esri World Topo*) dan **Satelit** (*Esri World Imagery*).
 * **Antarmuka Bilingual (`ID / EN`):** Switcher bahasa instan (tersimpan di `localStorage` dan mendukung query `?lang=id|en` serta `?theme=light|dark`).
 * **Unified Explorer/Detail Panel & Spring Bottom Sheet:** Pencarian lintas kategori (`/` atau `Cmd+K`), filter kategori & sub-filter, slider transparansi zonasi, lazy-loading garis kontur, tampilan detail menyatu di desktop (`← Kembali ke daftar`), serta *spring drag-to-dismiss bottom sheet* di ponsel dengan deep link (`#wisata-07`).

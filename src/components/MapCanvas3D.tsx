@@ -372,8 +372,8 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
       // Clean horizon sky only (no heavy ground fog that washes out zoomed-in terrain)
       try {
         map.setSky({
-          "sky-color": th === "dark" ? "#0a0a0b" : "#efede9",
-          "horizon-color": th === "dark" ? "#18181b" : "#faf9f7",
+          "sky-color": th === "dark" ? "#0a0a0c" : "#f5f5f7",
+          "horizon-color": th === "dark" ? "#161618" : "#ffffff",
           "sky-horizon-blend": 0.5,
         });
       } catch {
@@ -765,7 +765,13 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
       prevBasemapRef.current = basemap;
       styleReadyRef.current = false;
       clearMarkers();
-      map.setTerrain(null);
+      if (map.isStyleLoaded()) {
+        try {
+          map.setTerrain(null);
+        } catch {
+          // Ignore if terrain is not active yet
+        }
+      }
       map.setStyle(getMapStyle(basemap), { diff: false });
     }, [basemap]);
 

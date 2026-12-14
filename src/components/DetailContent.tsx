@@ -65,7 +65,7 @@ export function DetailContent({
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
         <div className="absolute inset-x-3 top-3 flex items-start justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[11px] font-medium text-[#f5f4f0] backdrop-blur-md">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-3 py-1 font-mono text-[11px] font-medium text-[#f5f5f7] backdrop-blur-md">
             <span className={`h-1.5 w-1.5 rounded-full ${dotColor}`} />
             <span>{badgeText}</span>
           </span>
@@ -75,7 +75,7 @@ export function DetailContent({
               type="button"
               onClick={onClose}
               aria-label={t.closeDetail}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/65 text-[#f5f4f0] backdrop-blur-md transition-colors hover:bg-black/85"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-black/65 text-[#f5f5f7] backdrop-blur-md transition-colors hover:bg-black/85"
             >
               <X aria-hidden="true" className="h-4 w-4" />
             </button>
