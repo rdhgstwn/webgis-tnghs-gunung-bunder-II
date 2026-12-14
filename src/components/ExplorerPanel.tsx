@@ -810,7 +810,7 @@ export function ExplorerPanel({
                     <p>
                       {t.infoFooterPrefix}{" "}
                       <a
-                        href={`https://rdhgstwn.dev/${lang}`}
+                        href={`https://rdhgstwn.vercel.app/${lang}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="font-medium text-ink underline"

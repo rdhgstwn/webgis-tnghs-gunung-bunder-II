@@ -148,8 +148,8 @@ export const DICTIONARY: Record<Lang, Dictionary> = {
   id: {
     htmlLang: "id",
     pageTitle: "Peta Wisata 3D & Jalur Trekking Gunung Bunder II | TNGHS",
-    portfolioName: "rdhgstwn.dev",
-    backPortfolioTitle: "Kembali ke website personal rdhgstwn.dev",
+    portfolioName: "rdhgstwn",
+    backPortfolioTitle: "Kembali ke website personal rdhgstwn.vercel.app",
     siteTitle: "Gunung Bunder II",
     siteSubtitle: "TNGHS · Arsip Survei KP 2023",
     openExplorer: "Buka Panel",
@@ -303,8 +303,8 @@ export const DICTIONARY: Record<Lang, Dictionary> = {
   en: {
     htmlLang: "en",
     pageTitle: "Gunung Bunder II 3D Tourism & Trekking WebGIS | TNGHS",
-    portfolioName: "rdhgstwn.dev",
-    backPortfolioTitle: "Back to rdhgstwn.dev personal website",
+    portfolioName: "rdhgstwn",
+    backPortfolioTitle: "Back to rdhgstwn.vercel.app personal website",
     siteTitle: "Gunung Bunder II",
     siteSubtitle: "TNGHS · 2023 Survey Archive",
     openExplorer: "Open Panel",
