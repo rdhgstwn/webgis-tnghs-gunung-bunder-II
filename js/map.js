@@ -1,24 +1,28 @@
 import {
   BASEMAPS,
   INITIAL_BOUNDS,
-  LAYER_COLORS,
   LAYER_META,
+  LAYER_THEMES,
   MAP_OPTIONS,
   ZONASI_COLORS
 } from './config.js';
 import { escapeHTML, fetchGeoJSON, formatNumberID, multiLineLengthMeters } from './data.js';
+import { t, translateZone } from './i18n.js';
 
 export class WebGISMap {
-  constructor(containerId, callbacks = {}) {
+  constructor(containerId, callbacks = {}, initialOptions = {}) {
     this.callbacks = callbacks;
+    this.theme = initialOptions.theme === 'dark' ? 'dark' : 'light';
+    this.lang = initialOptions.lang === 'en' ? 'en' : 'id';
     this.layers = {};
+    this.jalanParts = null;
     this.activeLayerKeys = new Set();
-    this.zonasiOpacity = 0.36;
+    this.zonasiOpacity = 0.18;
     this.selectedMarker = null;
     this.selectedItemId = null;
     this.locateMarker = null;
     this.locateCircle = null;
-    this.currentBasemap = 'topo';
+    this.currentBasemap = this.theme === 'dark' ? 'dark' : 'light';
     this.isPanelOpen = true;
 
     this.map = L.map(containerId, MAP_OPTIONS);
@@ -34,15 +38,28 @@ export class WebGISMap {
     this.map.getPane('linePane').style.zIndex = 420;
 
     // Metric scale bar
-    L.control.scale({ position: 'bottomleft', imperial: false, maxWidth: 120 }).addTo(this.map);
+    L.control.scale({ position: 'bottomleft', imperial: false, maxWidth: 112 }).addTo(this.map);
 
-    // Basemap tile layers
+    // Basemap tile layers (supports base + reference label overlay)
     this.basemapLayers = {};
     Object.values(BASEMAPS).forEach((bm) => {
-      this.basemapLayers[bm.id] = L.tileLayer(bm.url, {
+      const opts = {
         maxZoom: bm.maxZoom,
+        maxNativeZoom: bm.maxNativeZoom || bm.maxZoom,
         attribution: bm.attribution
-      });
+      };
+      if (bm.subdomains) opts.subdomains = bm.subdomains;
+      const baseTile = L.tileLayer(bm.url, opts);
+      if (bm.referenceUrl) {
+        const refTile = L.tileLayer(bm.referenceUrl, {
+          maxZoom: bm.maxZoom,
+          maxNativeZoom: bm.maxNativeZoom || bm.maxZoom,
+          opacity: 0.85
+        });
+        this.basemapLayers[bm.id] = L.layerGroup([baseTile, refTile]);
+      } else {
+        this.basemapLayers[bm.id] = baseTile;
+      }
     });
     this.basemapLayers[this.currentBasemap].addTo(this.map);
 
@@ -54,6 +71,65 @@ export class WebGISMap {
     });
 
     this.resetView(false);
+  }
+
+  getPalette() {
+    return LAYER_THEMES[this.theme] || LAYER_THEMES.light;
+  }
+
+  setLang(lang) {
+    this.lang = lang;
+  }
+
+  setTheme(theme) {
+    this.theme = theme === 'dark' ? 'dark' : 'light';
+    const pal = this.getPalette();
+
+    if (this.layers.batas) {
+      this.layers.batas.setStyle({ color: pal.batas });
+    }
+    if (this.layers.pemukiman) {
+      this.layers.pemukiman.setStyle({
+        color: pal.pemukimanLine,
+        fillColor: pal.pemukimanFill,
+        fillOpacity: this.theme === 'dark' ? 0.18 : 0.16
+      });
+    }
+    if (this.layers.sungai) {
+      this.layers.sungai.setStyle({
+        color: pal.sungai,
+        opacity: this.theme === 'dark' ? 0.72 : 0.8
+      });
+    }
+    if (this.jalanParts) {
+      this.jalanParts.outer.setStyle({
+        color: pal.jalanOutline,
+        opacity: this.theme === 'dark' ? 0.65 : 0.6
+      });
+      this.jalanParts.inner.setStyle({
+        color: pal.jalan
+      });
+    }
+    if (this.layers.track) {
+      this.layers.track.setStyle({
+        color: pal.track
+      });
+    }
+    if (this.layers.kontur) {
+      this.layers.kontur.setStyle({
+        color: pal.kontur,
+        opacity: this.theme === 'dark' ? 0.38 : 0.45
+      });
+    }
+    if (this.locateCircle) {
+      this.locateCircle.setStyle({ color: pal.locate, fillColor: pal.locate });
+    }
+    if (this.locateMarker) {
+      this.locateMarker.setStyle({
+        color: this.theme === 'dark' ? '#0a0a0b' : '#faf9f7',
+        fillColor: pal.locate
+      });
+    }
   }
 
   getFitPadding() {
@@ -99,7 +175,7 @@ export class WebGISMap {
 
   createClusterGroup(categoryClass) {
     return L.markerClusterGroup({
-      maxClusterRadius: 38,
+      maxClusterRadius: 40,
       spiderfyOnMaxZoom: true,
       showCoverageOnHover: false,
       zoomToBoundsOnClick: true,
@@ -107,10 +183,11 @@ export class WebGISMap {
       iconCreateFunction: (cluster) => {
         const count = cluster.getChildCount();
         const sizeClass = count >= 15 ? 'is-lg' : count >= 6 ? 'is-md' : 'is-sm';
+        const sizePx = count >= 15 ? 40 : 34;
         return L.divIcon({
           html: `<div class="cluster-badge ${categoryClass} ${sizeClass}"><span>${count}</span></div>`,
           className: 'cluster-icon-wrap',
-          iconSize: [36, 36]
+          iconSize: [sizePx, sizePx]
         });
       }
     });
@@ -122,8 +199,8 @@ export class WebGISMap {
       return L.divIcon({
         className: 'marker-wrap',
         html: `<button type="button" class="trail-pin ${trailCode}" aria-label="${escapeHTML(props.nama)}">${props.urutan}</button>`,
-        iconSize: [26, 26],
-        iconAnchor: [13, 13]
+        iconSize: [24, 24],
+        iconAnchor: [12, 12]
       });
     }
 
@@ -131,9 +208,9 @@ export class WebGISMap {
     const bgStyle = props.gambar ? ` style="background-image:url('${encodeURI(props.gambar)}')"` : '';
     return L.divIcon({
       className: 'marker-wrap',
-      html: `<button type="button" class="photo-pin ${typeClass}" aria-label="${escapeHTML(props.nama)}"><span class="photo-pin-img"${bgStyle}></span></button>`,
+      html: `<button type="button" class="photo-pin ${typeClass}" aria-label="${escapeHTML(props.nama)}"><span class="photo-pin-img"${bgStyle}></span><span class="photo-pin-dot" aria-hidden="true"></span></button>`,
       iconSize: [36, 36],
-      iconAnchor: [18, 36]
+      iconAnchor: [18, 18]
     });
   }
 
@@ -178,39 +255,41 @@ export class WebGISMap {
   }
 
   addStaticContextLayers(datasets) {
-    // 1. Batas Resort
+    const pal = this.getPalette();
+
+    // 1. Batas Resort (Crisp editorial dashed hairline)
     this.layers.batas = L.geoJSON(datasets.batas, {
       pane: 'contextPane',
       style: {
-        color: LAYER_COLORS.batas,
-        weight: 2.2,
-        opacity: 0.9,
+        color: pal.batas,
+        weight: 1.6,
+        opacity: 0.72,
         fillOpacity: 0,
-        dashArray: '8, 6'
+        dashArray: '6, 6'
       },
       onEachFeature: (f, lyr) => {
         lyr.bindPopup(
-          `<div class="ctx-pop">
+          () => `<div class="ctx-pop">
             <h4>${escapeHTML(f.properties.nama)}</h4>
-            <p>Batas administratif wilayah kerja resort TNGHS.</p>
+            <p>${escapeHTML(t(this.lang, 'ctxBatasDesc'))}</p>
           </div>`
         );
       }
     });
 
-    // 2. Pemukiman
+    // 2. Pemukiman (Subtle warm stone architectural wash)
     this.layers.pemukiman = L.geoJSON(datasets.pemukiman, {
       pane: 'contextPane',
       style: {
-        color: LAYER_COLORS.pemukimanLine,
-        weight: 1,
-        opacity: 0.85,
-        fillColor: LAYER_COLORS.pemukimanFill,
-        fillOpacity: 0.42
+        color: pal.pemukimanLine,
+        weight: 0.85,
+        opacity: 0.55,
+        fillColor: pal.pemukimanFill,
+        fillOpacity: this.theme === 'dark' ? 0.18 : 0.16
       },
       onEachFeature: (f, lyr) => {
         lyr.bindPopup(
-          `<div class="ctx-pop">
+          () => `<div class="ctx-pop">
             <h4>${escapeHTML(f.properties.nama)}</h4>
             <p>${escapeHTML(f.properties.keterangan)}</p>
           </div>`
@@ -218,37 +297,37 @@ export class WebGISMap {
       }
     });
 
-    // 3. Sungai
+    // 3. Sungai (Muted Nordic slate-blue)
     this.layers.sungai = L.geoJSON(datasets.sungai, {
       pane: 'linePane',
       style: {
-        color: LAYER_COLORS.sungai,
-        weight: 2.2,
-        opacity: 0.88
+        color: pal.sungai,
+        weight: 1.8,
+        opacity: this.theme === 'dark' ? 0.72 : 0.8
       },
       onEachFeature: (f, lyr) => {
         lyr.bindPopup(
-          `<div class="ctx-pop">
+          () => `<div class="ctx-pop">
             <h4>${escapeHTML(f.properties.nama)}</h4>
-            <p>Aliran sungai di kawasan Blok Gunung Bunder II.</p>
+            <p>${escapeHTML(t(this.lang, 'ctxSungaiDesc'))}</p>
           </div>`
         );
       }
     });
 
-    // 4. Jalan Utama (cased road style)
+    // 4. Jalan Utama (Architectural monochrome cased road)
     const jalanOuter = L.geoJSON(datasets.jalan, {
       pane: 'linePane',
       style: {
-        color: LAYER_COLORS.jalanOutline,
-        weight: 5,
-        opacity: 0.88
+        color: pal.jalanOutline,
+        weight: 4.2,
+        opacity: this.theme === 'dark' ? 0.65 : 0.6
       },
       onEachFeature: (f, lyr) => {
         lyr.bindPopup(
-          `<div class="ctx-pop">
+          () => `<div class="ctx-pop">
             <h4>${escapeHTML(f.properties.nama)}</h4>
-            <p>Jalan akses utama menuju kawasan wisata Gunung Bunder II.</p>
+            <p>${escapeHTML(t(this.lang, 'ctxJalanDesc'))}</p>
           </div>`
         );
       }
@@ -256,15 +335,16 @@ export class WebGISMap {
     const jalanInner = L.geoJSON(datasets.jalan, {
       pane: 'linePane',
       style: {
-        color: LAYER_COLORS.jalan,
-        weight: 2.4,
-        opacity: 1
+        color: pal.jalan,
+        weight: 2,
+        opacity: 0.96
       },
       interactive: false
     });
+    this.jalanParts = { outer: jalanOuter, inner: jalanInner };
     this.layers.jalan = L.layerGroup([jalanOuter, jalanInner]);
 
-    // 5. Track Jalur Trekking
+    // 5. Track Jalur Trekking (Editorial burnt-clay dashed focal line)
     let trackMeters = 0;
     datasets.track.features.forEach((f) => {
       trackMeters += multiLineLengthMeters(f.geometry.coordinates);
@@ -272,10 +352,10 @@ export class WebGISMap {
     this.layers.track = L.geoJSON(datasets.track, {
       pane: 'linePane',
       style: {
-        color: LAYER_COLORS.track,
-        weight: 3.5,
-        opacity: 0.94,
-        dashArray: '2, 7',
+        color: pal.track,
+        weight: 2.8,
+        opacity: 0.92,
+        dashArray: '4, 6',
         lineCap: 'round'
       },
       onEachFeature: (f, lyr) => {
@@ -283,14 +363,14 @@ export class WebGISMap {
           .toFixed(2)
           .replace('.', ',');
         lyr.bindPopup(
-          `<div class="ctx-pop">
-            <h4>Jalur Trekking</h4>
-            <p class="ctx-meta">Panjang segmen: <strong>${segKm} km</strong></p>
-            <p>Lintasan penjelajahan menuju objek wisata Blok Gunung Bunder II.</p>
+          () => `<div class="ctx-pop">
+            <h4>${escapeHTML(t(this.lang, 'ctxTrackTitle'))}</h4>
+            <p class="ctx-meta">${escapeHTML(t(this.lang, 'ctxTrackLen'))} <strong>${segKm} km</strong></p>
+            <p>${escapeHTML(t(this.lang, 'ctxTrackDesc'))}</p>
           </div>`
         );
-        lyr.on('mouseover', () => lyr.setStyle({ weight: 5, dashArray: '3, 5' }));
-        lyr.on('mouseout', () => lyr.setStyle({ weight: 3.5, dashArray: '2, 7' }));
+        lyr.on('mouseover', () => lyr.setStyle({ weight: 4.2, dashArray: '5, 5' }));
+        lyr.on('mouseout', () => lyr.setStyle({ weight: 2.8, dashArray: '4, 6' }));
       }
     });
 
@@ -312,11 +392,11 @@ export class WebGISMap {
     this.layers.zonasi = L.geoJSON(data, {
       pane: 'zonasiPane',
       style: (f) => {
-        const color = ZONASI_COLORS[f.properties.zona] || '#888888';
+        const color = ZONASI_COLORS[f.properties.zona] || '#78716c';
         return {
           color,
-          weight: 1,
-          opacity: Math.min(this.zonasiOpacity + 0.35, 0.9),
+          weight: 0.9,
+          opacity: this.zonasiOpacity === 0 ? 0 : Math.min(this.zonasiOpacity + 0.25, 0.72),
           fillColor: color,
           fillOpacity: this.zonasiOpacity
         };
@@ -324,16 +404,16 @@ export class WebGISMap {
       onEachFeature: (f, lyr) => {
         const p = f.properties;
         const ha = p.luas_ha ? formatNumberID(p.luas_ha, 1) : '-';
-        const color = ZONASI_COLORS[p.zona] || '#666666';
+        const color = ZONASI_COLORS[p.zona] || '#78716c';
         lyr.bindPopup(
-          `<div class="ctx-pop">
-            <h4>Zona ${escapeHTML(p.zona)}</h4>
+          () => `<div class="ctx-pop">
+            <h4>${escapeHTML(t(this.lang, 'ctxZonePrefix'))} ${escapeHTML(translateZone(this.lang, p.zona))}</h4>
             <p class="ctx-meta"><span class="ctx-dot" style="background:${color}"></span>${ha} ha</p>
             <dl class="ctx-dl">
-              <div><dt>Kawasan</dt><dd>${escapeHTML(p.kawasan)}</dd></div>
-              <div><dt>Provinsi</dt><dd>${escapeHTML(p.provinsi)}</dd></div>
-              <div><dt>Pengelola</dt><dd>${escapeHTML(p.pengelola)}</dd></div>
-              <div><dt>SK Penetapan</dt><dd>${escapeHTML(p.sk_penetapan)}</dd></div>
+              <div><dt>${escapeHTML(t(this.lang, 'ctxZoneArea'))}</dt><dd>${escapeHTML(p.kawasan)}</dd></div>
+              <div><dt>${escapeHTML(t(this.lang, 'ctxZoneProv'))}</dt><dd>${escapeHTML(p.provinsi)}</dd></div>
+              <div><dt>${escapeHTML(t(this.lang, 'ctxZoneMgr'))}</dt><dd>${escapeHTML(p.pengelola)}</dd></div>
+              <div><dt>${escapeHTML(t(this.lang, 'ctxZoneDecree'))}</dt><dd>${escapeHTML(p.sk_penetapan)}</dd></div>
             </dl>
           </div>`
         );
@@ -345,18 +425,19 @@ export class WebGISMap {
   async ensureKonturLayer() {
     if (this.layers.kontur) return;
     const data = await fetchGeoJSON(LAYER_META.kontur.file);
+    const pal = this.getPalette();
     this.layers.kontur = L.geoJSON(data, {
       pane: 'contextPane',
       style: {
-        color: LAYER_COLORS.kontur,
-        weight: 0.75,
-        opacity: 0.62
+        color: pal.kontur,
+        weight: 0.65,
+        opacity: this.theme === 'dark' ? 0.38 : 0.45
       },
       onEachFeature: (f, lyr) => {
         lyr.bindPopup(
-          `<div class="ctx-pop">
-            <h4>Garis Kontur</h4>
-            <p class="ctx-meta">Elevasi: <strong>${escapeHTML(f.properties.elevasi)} mdpl</strong></p>
+          () => `<div class="ctx-pop">
+            <h4>${escapeHTML(t(this.lang, 'ctxContourTitle'))}</h4>
+            <p class="ctx-meta">${escapeHTML(t(this.lang, 'ctxContourElev'))} <strong>${escapeHTML(f.properties.elevasi)} ${escapeHTML(t(this.lang, 'masl'))}</strong></p>
           </div>`
         );
       }
@@ -367,11 +448,11 @@ export class WebGISMap {
     this.zonasiOpacity = opacity;
     if (this.layers.zonasi) {
       this.layers.zonasi.setStyle((f) => {
-        const color = ZONASI_COLORS[f.properties.zona] || '#888888';
+        const color = ZONASI_COLORS[f.properties.zona] || '#78716c';
         return {
           color,
-          weight: 1,
-          opacity: opacity === 0 ? 0 : Math.min(opacity + 0.35, 0.9),
+          weight: 0.9,
+          opacity: opacity === 0 ? 0 : Math.min(opacity + 0.25, 0.72),
           fillColor: color,
           fillOpacity: opacity
         };
@@ -417,7 +498,6 @@ export class WebGISMap {
   }
 
   selectItem(item, { fly = true } = {}) {
-    // Ensure layer is visible if user selected from search or list
     if (!this.isLayerActive(item.layerKey)) {
       this.setLayerVisible(item.layerKey, true);
       if (this.callbacks.onLayerForcedOn) {
@@ -438,15 +518,14 @@ export class WebGISMap {
       const targetZoom = Math.max(this.map.getZoom(), 16);
       const isDesktop = window.innerWidth > 860;
 
-      // Compute slight offset so the pin sits neatly visible right of the panels on desktop
-      // or above the bottom sheet on mobile
       const revealAndPan = () => {
         const px = this.map.project(item.latlng, targetZoom);
         if (isDesktop) {
-          const offsetX = this.isPanelOpen ? -240 : -160;
+          // Unified single panel on desktop leaves far more horizontal breathing room
+          const offsetX = -190;
           px.x += offsetX;
         } else {
-          px.y += Math.round(window.innerHeight * 0.27);
+          px.y += Math.round(window.innerHeight * 0.28);
         }
         const offsetLatLng = this.map.unproject(px, targetZoom);
         this.map.flyTo(offsetLatLng, targetZoom, { duration: 0.65 });
@@ -467,7 +546,7 @@ export class WebGISMap {
 
   locateUser({ onStart, onSuccess, onError }) {
     if (!navigator.geolocation) {
-      onError('Perangkat ini tidak mendukung fitur geolokasi.');
+      onError(t(this.lang, 'locateUnsupported'));
       return;
     }
     onStart();
@@ -475,26 +554,29 @@ export class WebGISMap {
       (pos) => {
         const ll = [pos.coords.latitude, pos.coords.longitude];
         const acc = Math.min(pos.coords.accuracy || 30, 500);
+        const pal = this.getPalette();
         if (this.locateMarker) this.map.removeLayer(this.locateMarker);
         if (this.locateCircle) this.map.removeLayer(this.locateCircle);
 
         this.locateCircle = L.circle(ll, {
           radius: acc,
-          color: '#1F5C7D',
+          color: pal.locate,
           weight: 1,
-          fillColor: '#1F5C7D',
-          fillOpacity: 0.14,
+          fillColor: pal.locate,
+          fillOpacity: 0.12,
           interactive: false
         }).addTo(this.map);
 
         this.locateMarker = L.circleMarker(ll, {
           radius: 7,
-          color: '#ffffff',
+          color: this.theme === 'dark' ? '#0a0a0b' : '#faf9f7',
           weight: 3,
-          fillColor: '#1F5C7D',
+          fillColor: pal.locate,
           fillOpacity: 1
         })
-          .bindPopup('<div class="ctx-pop"><h4>Lokasi Anda</h4><p>Posisi berdasarkan GPS/jaringan perangkat.</p></div>')
+          .bindPopup(
+            () => `<div class="ctx-pop"><h4>${escapeHTML(t(this.lang, 'locatePopupTitle'))}</h4><p>${escapeHTML(t(this.lang, 'locatePopupDesc'))}</p></div>`
+          )
           .addTo(this.map);
 
         this.map.flyTo(ll, 16, { duration: 0.7 });
@@ -502,9 +584,9 @@ export class WebGISMap {
       },
       (err) => {
         if (err.code === err.PERMISSION_DENIED) {
-          onError('Izin akses lokasi ditolak browser. Aktifkan izin lokasi di pengaturan situs.');
+          onError(t(this.lang, 'locateDenied'));
         } else {
-          onError('Lokasi tidak dapat ditemukan. Periksa sinyal GPS atau koneksi perangkat.');
+          onError(t(this.lang, 'locateFailed'));
         }
       },
       { enableHighAccuracy: true, timeout: 10000 }
