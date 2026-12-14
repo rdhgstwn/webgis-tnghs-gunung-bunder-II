@@ -7,7 +7,7 @@
 
 WebGIS statis untuk menampilkan sebaran objek wisata alam, fasilitas penginapan, jalur trekking, dan zonasi kawasan di **Blok Gunung Bunder II, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS)**, Kabupaten Bogor, Jawa Barat.
 
-**[Buka Live Demo](https://webgis-tnghs-gunung-bunder-ii.vercel.app/)**
+**[Buka Live Demo](https://webgis-tnghs-gunung-bunder-ii.vercel.app/)** · **[Website Personal (rdhgstwn.dev)](https://rdhgstwn.dev)**
 
 ![Pratinjau WebGIS TNGHS Blok Gunung Bunder II](assets/images/preview.png)
 
@@ -20,11 +20,12 @@ WebGIS statis untuk menampilkan sebaran objek wisata alam, fasilitas penginapan,
 
 ## Fitur Utama
 
-* **Peta Full-Bleed & Marker Clustering:** Menggunakan Leaflet 1.9.4 dan `Leaflet.markercluster` agar puluhan titik wisata, penginapan, dan waypoint jalur tetap terbaca rapi tanpa bertumpuk.
-* **Panel Jelajah Mengambang & Pencarian Instan:** Pencarian global lintas kategori (shortcut `/`), filter kategori (`Wisata`, `Penginapan`, `Titik Jalur`), serta sub-filter jenis wisata, desa, dan rute trekking (**Jalur Kawah Ratu** dan **Jalur Curug Seribu**).
-* **Detail Sheet & Deep Link:** Klik titik lokasi membuka kartu detail di desktop atau *bottom sheet* di ponsel lengkap dengan foto, estimasi tarif, fasilitas, tombol **Buka di Google Maps**, salin koordinat, dan salin tautan langsung (`#wisata-07`).
-* **Manajer Layer & Slider Transparansi:** Aktifkan/nonaktifkan 10 layer spasial, atur transparansi zonasi secara langsung, dan muat layer berat (*Garis Kontur* serta *Zonasi*) secara asinkron.
-* **Kontrol Peta Lengkap:** Pengalih peta dasar (`Topografi`, `Satelit`, `Jalan`), legenda dinamis, *Reset View*, geolokasi perangkat, layar penuh, skala metrik, dan pembacaan koordinat kursor.
+* **Design System Terpadu (`rdhgstwn.dev`):** Mengadopsi bahasa visual *Warm Alabaster* (Light) dan *Matte Obsidian* (Dark) dengan panel *liquid glass*, tipografi **Bricolage Grotesque + Geist + Geist Mono**, tombol pill monokrom, serta micro-bar ekosistem `← rdhgstwn.dev`.
+* **Light & Dark Mode + Basemap Adaptif:** Pengalih tema tersinkronisasi otomatis antara peta dasar **Minimal** (*Esri Light Gray Canvas*) dan **Gelap** (*Esri Dark Gray Canvas*), dilengkapi pilihan **Topografi** (*Esri World Topo*) dan **Satelit** (*Esri World Imagery*).
+* **Antarmuka Bilingual (`ID / EN`):** Pengalih bahasa antarmuka instan (tersimpan di `localStorage` dan mendukung parameter `?lang=id|en` serta `?theme=light|dark`).
+* **Kartografi Arsitektural Modern:** Palet layer desaturasi yang bersih untuk zonasi, permukiman, jalan akses, sungai, dan jalur trekking, lengkap dengan marker medali foto bulat dan cluster monokrom.
+* **Unified Explorer/Detail Panel & Mobile Bottom Sheet:** Klik lokasi di desktop mengganti isi panel menjadi tampilan detail (`← Kembali ke daftar`) agar kanvas peta tetap lapang; di ponsel tampil sebagai *bottom sheet* dengan gesture *swipe-to-dismiss* dan deep link (`#wisata-07`).
+* **Manajer Layer & Pencarian Instan:** Pencarian global lintas kategori (shortcut `/`), filter kategori & sub-filter, slider transparansi zonasi, lazy-loading untuk layer berat (*Garis Kontur* & *Zonasi*), geolokasi perangkat, skala metrik, dan koordinat kursor.
 
 ## Daftar Layer Spasial (`data/`)
 
@@ -62,20 +63,21 @@ Lalu buka `http://localhost:8080` di browser. Anda juga dapat menjalankan proyek
 ├── index.html
 ├── vercel.json                  # Header keamanan dan cache statis Vercel
 ├── css/
-│   └── app.css                  # Gaya antarmuka responsif dan komponen peta
+│   └── app.css                  # Design tokens Light/Dark, liquid glass, dan layout responsif
 ├── js/
-│   ├── main.js                  # Entry point, pemuatan GeoJSON, dan hash routing
-│   ├── config.js                # Batas peta, basemap, metadata layer, warna zonasi
+│   ├── main.js                  # Entry point, sinkronisasi tema/bahasa, pemuatan GeoJSON, hash routing
+│   ├── i18n.js                  # Kamus antarmuka bilingual ID / EN
+│   ├── config.js                # Batas peta, 4 basemap Esri, metadata layer, palet kartografi Light/Dark
 │   ├── data.js                  # Fetch & cache GeoJSON, hitung panjang garis Haversine
 │   ├── icons.js                 # Ikon SVG internal bergaya konsisten
-│   ├── map.js                   # Inisialisasi Leaflet, clustering, layer, kontrol peta
-│   └── ui.js                    # Panel jelajah, pencarian, filter, detail sheet, legenda
+│   ├── map.js                   # Inisialisasi Leaflet, clustering, layer adaptif tema, kontrol peta
+│   └── ui.js                    # Unified Explorer/Detail view, pencarian, filter, bottom sheet swipe, legenda
 ├── data/                        # 10 berkas GeoJSON teroptimasi (presisi 5 desimal)
 ├── assets/
 │   └── images/
 │       ├── logo-tnghs.png       # Logo kawasan TNGHS
 │       ├── LOGO_UIKA-FT.png     # Logo Fakultas Teknik UIKA Bogor
-│       ├── preview.png          # Pratinjau Open Graph & README
+│       ├── preview.png          # Pratinjau Open Graph & README (1200×630)
 │       ├── wisata/              # 23 foto objek wisata
 │       ├── penginapan/          # 27 foto penginapan
 │       └── titik-jalur/         # 15 foto titik jalur trekking
@@ -86,13 +88,13 @@ Lalu buka `http://localhost:8080` di browser. Anda juga dapat menjalankan proyek
 
 ## Teknologi
 
-* **Frontend:** HTML5, CSS3 (Custom Properties, Grid/Flexbox), JavaScript ES Modules (tanpa framework & tanpa bundler)
+* **Frontend:** HTML5, CSS3 (Custom Properties, Light/Dark Tokens, Liquid Glass), JavaScript ES Modules (tanpa framework & tanpa bundler)
 * **Peta & GIS:** [Leaflet 1.9.4](https://leafletjs.com/), [Leaflet.markercluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster), GeoJSON, QGIS
-* **Tipografi:** [IBM Plex Sans & IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Sans)
-* **Basemap:** [OpenTopoMap](https://opentopomap.org/), [Esri World Imagery](https://www.esri.com/), dan [OpenStreetMap](https://www.openstreetmap.org/)
+* **Tipografi:** [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque), [Geist](https://fonts.google.com/specimen/Geist), dan [Geist Mono](https://fonts.google.com/specimen/Geist+Mono)
+* **Basemap:** Esri World Light Gray Canvas, Esri World Dark Gray Canvas, Esri World Topographic Map, dan Esri World Imagery
 
 ## Atribusi & Lisensi
 
 * **Kode sumber** proyek ini dirilis di bawah [Lisensi MIT](LICENSE).
-* **Data spasial & peta dasar** tetap mengikuti atribusi penyedia aslinya: Balai Taman Nasional Gunung Halimun Salak (data zonasi kawasan), kontributor OpenStreetMap, OpenTopoMap, dan Esri.
-* Dikembangkan oleh [rdhgstwn](https://github.com/rdhgstwn).
+* **Data spasial & peta dasar** tetap mengikuti atribusi penyedia aslinya: Balai Taman Nasional Gunung Halimun Salak (data zonasi kawasan) dan Esri / kontributor peta.
+* Dikembangkan oleh [Ridho Gustiawan](https://rdhgstwn.dev) ([@rdhgstwn](https://github.com/rdhgstwn)).
