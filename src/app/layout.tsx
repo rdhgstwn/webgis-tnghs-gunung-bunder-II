@@ -63,10 +63,6 @@ export const metadata: Metadata = {
       "WebGIS 3D interaktif sebaran objek wisata, penginapan, jalur trekking, dan zonasi Blok Gunung Bunder II, TNGHS.",
     images: ["/assets/images/preview.png"],
   },
-  icons: {
-    icon: "/assets/images/favicon.png",
-    apple: "/assets/images/apple-touch-icon.png",
-  },
 };
 
 export default function RootLayout({
