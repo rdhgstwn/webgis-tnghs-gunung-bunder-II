@@ -40,7 +40,7 @@ export function WebGISApp() {
   const [activeTab, setActiveTab] = useState<PanelTab>("explore");
   const [isDesktopPanelOpen, setIsDesktopPanelOpen] = useState(true);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
-  const [is3D, setIs3D] = useState(true);
+  const [is3D, setIs3D] = useState(false);
   const [basemap, setBasemap] = useState<BasemapId>("minimal");
   const [datasets, setDatasets] = useState<SpatialDatasets | null>(null);
   const [loading, setLoading] = useState(true);
@@ -55,7 +55,7 @@ export function WebGISApp() {
     lng: 106.6935,
     elevation: null,
   });
-  const [bearing, setBearing] = useState(-16);
+  const [bearing, setBearing] = useState(0);
   const [isLocating, setIsLocating] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
@@ -204,6 +204,7 @@ export function WebGISApp() {
 
   const handleSelectItem = useCallback((item: PoiItem) => {
     setSelectedItem(item);
+    setActiveTab("explore");
     setActiveLayers((prev) => {
       if (prev.has(item.layerKey)) return prev;
       const next = new Set(prev);

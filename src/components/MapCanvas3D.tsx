@@ -288,7 +288,11 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
           });
         }
 
-        const marker = new maplibregl.Marker({ element: el, anchor: "center" })
+        const marker = new maplibregl.Marker({
+          element: el,
+          anchor: "center",
+          opacityWhenCovered: 1,
+        })
           .setLngLat(node.coords)
           .addTo(map);
         markersMapRef.current.set(node.key, marker);
@@ -311,6 +315,11 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
 
       const pal = LAYER_THEMES[th];
 
+      // Insert fills & hillshade below basemap text labels so zoomed-in vector typography stays sharp
+      const firstLabelId = map
+        .getStyle()
+        ?.layers?.find((l) => l.type === "symbol")?.id;
+
       // 1. Free AWS Terrarium 3D DEM + Subtle Architectural Hillshade
       if (!map.getSource("terrain-dem")) {
         map.addSource("terrain-dem", {
@@ -332,34 +341,40 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
       }
 
       if (!map.getLayer("layer-hillshade")) {
-        map.addLayer({
-          id: "layer-hillshade",
-          type: "hillshade",
-          source: "hillshade-dem",
-          paint: {
-            "hillshade-exaggeration": th === "dark" ? 0.28 : 0.22,
-            "hillshade-shadow-color": th === "dark" ? "#000000" : "#52504c",
-            "hillshade-highlight-color": th === "dark" ? "#3f3f46" : "#ffffff",
-            "hillshade-accent-color": th === "dark" ? "#18181b" : "#a8a29e",
+        map.addLayer(
+          {
+            id: "layer-hillshade",
+            type: "hillshade",
+            source: "hillshade-dem",
+            paint: {
+              "hillshade-exaggeration": terrainOn
+                ? th === "dark"
+                  ? 0.26
+                  : 0.22
+                : th === "dark"
+                  ? 0.16
+                  : 0.12,
+              "hillshade-shadow-color": th === "dark" ? "#000000" : "#52504c",
+              "hillshade-highlight-color": th === "dark" ? "#3f3f46" : "#ffffff",
+              "hillshade-accent-color": th === "dark" ? "#18181b" : "#a8a29e",
+            },
           },
-        });
+          firstLabelId
+        );
       }
 
       if (terrainOn) {
-        map.setTerrain({ source: "terrain-dem", exaggeration: 1.45 });
+        map.setTerrain({ source: "terrain-dem", exaggeration: 1.22 });
       } else {
         map.setTerrain(null);
       }
 
-      // Atmospheric horizon blend matching Warm Alabaster / Matte Obsidian
+      // Clean horizon sky only (no heavy ground fog that washes out zoomed-in terrain)
       try {
         map.setSky({
           "sky-color": th === "dark" ? "#0a0a0b" : "#efede9",
           "horizon-color": th === "dark" ? "#18181b" : "#faf9f7",
-          "fog-color": th === "dark" ? "#0f1012" : "#f2f0ec",
-          "sky-horizon-blend": 0.45,
-          "horizon-fog-blend": 0.65,
-          "fog-ground-blend": 0.82,
+          "sky-horizon-blend": 0.5,
         });
       } catch {
         // Ignore if sky not supported in older WebGL contexts
@@ -367,33 +382,39 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
 
       if (!ds) return;
 
-      // 2. Zonasi TNGHS
+      // 2. Zonasi TNGHS (placed below basemap labels so place names stay readable at all zooms)
       if (ds.zonasi && !map.getSource("src-zonasi")) {
         map.addSource("src-zonasi", {
           type: "geojson",
           data: ds.zonasi as unknown as maplibregl.GeoJSONSourceSpecification["data"],
         });
-        map.addLayer({
-          id: "layer-zonasi-fill",
-          type: "fill",
-          source: "src-zonasi",
-          layout: { visibility: layers.has("zonasi") ? "visible" : "none" },
-          paint: {
-            "fill-color": ZONASI_COLOR_EXPRESSION,
-            "fill-opacity": zOp,
+        map.addLayer(
+          {
+            id: "layer-zonasi-fill",
+            type: "fill",
+            source: "src-zonasi",
+            layout: { visibility: layers.has("zonasi") ? "visible" : "none" },
+            paint: {
+              "fill-color": ZONASI_COLOR_EXPRESSION,
+              "fill-opacity": zOp,
+            },
           },
-        });
-        map.addLayer({
-          id: "layer-zonasi-line",
-          type: "line",
-          source: "src-zonasi",
-          layout: { visibility: layers.has("zonasi") ? "visible" : "none" },
-          paint: {
-            "line-color": ZONASI_COLOR_EXPRESSION,
-            "line-width": 0.9,
-            "line-opacity": zOp === 0 ? 0 : Math.min(zOp + 0.28, 0.72),
+          firstLabelId
+        );
+        map.addLayer(
+          {
+            id: "layer-zonasi-line",
+            type: "line",
+            source: "src-zonasi",
+            layout: { visibility: layers.has("zonasi") ? "visible" : "none" },
+            paint: {
+              "line-color": ZONASI_COLOR_EXPRESSION,
+              "line-width": 0.9,
+              "line-opacity": zOp === 0 ? 0 : Math.min(zOp + 0.28, 0.72),
+            },
           },
-        });
+          firstLabelId
+        );
       }
 
       // 3. Pemukiman
@@ -402,27 +423,32 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
           type: "geojson",
           data: ds.pemukiman as unknown as maplibregl.GeoJSONSourceSpecification["data"],
         });
-        map.addLayer({
-          id: "layer-pemukiman-fill",
-          type: "fill",
-          source: "src-pemukiman",
-          layout: { visibility: layers.has("pemukiman") ? "visible" : "none" },
-          paint: {
-            "fill-color": pal.pemukimanFill,
-            "fill-opacity": th === "dark" ? 0.2 : 0.16,
+        map.addLayer(
+          {
+            id: "layer-pemukiman-fill",
+            type: "fill",
+            source: "src-pemukiman",
+            layout: { visibility: layers.has("pemukiman") ? "visible" : "none" },
+            paint: {
+              "fill-color": pal.pemukimanFill,
+              "fill-opacity": th === "dark" ? 0.2 : 0.16,
+            },
           },
-        });
-        map.addLayer({
-          id: "layer-pemukiman-line",
-          type: "line",
-          source: "src-pemukiman",
-          layout: { visibility: layers.has("pemukiman") ? "visible" : "none" },
-          paint: {
+          firstLabelId
+        );
+        map.addLayer(
+          {
+            id: "layer-pemukiman-line",
+            type: "line",
+            source: "src-pemukiman",
+            layout: { visibility: layers.has("pemukiman") ? "visible" : "none" },
+            paint: {
             "line-color": pal.pemukimanLine,
             "line-width": 0.85,
             "line-opacity": 0.55,
           },
-        });
+        },
+        firstLabelId);
       }
 
       // 4. Batas Resort II
@@ -572,8 +598,8 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
             type: "geojson",
             data: ds[poiType] as unknown as maplibregl.GeoJSONSourceSpecification["data"],
             cluster: true,
-            clusterRadius: 42,
-            clusterMaxZoom: 15,
+            clusterRadius: 40,
+            clusterMaxZoom: 14,
           });
           // Invisible hit layer ensures MapLibre evaluates cluster tiles cleanly
           map.addLayer({
@@ -758,19 +784,33 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
       if (!map || !styleReadyRef.current) return;
       if (is3D) {
         if (map.getSource("terrain-dem")) {
-          map.setTerrain({ source: "terrain-dem", exaggeration: 1.45 });
+          map.setTerrain({ source: "terrain-dem", exaggeration: 1.22 });
+        }
+        if (map.getLayer("layer-hillshade")) {
+          map.setPaintProperty(
+            "layer-hillshade",
+            "hillshade-exaggeration",
+            theme === "dark" ? 0.26 : 0.22
+          );
         }
         if (!prev3DRef.current) {
-          map.easeTo({ pitch: 48, bearing: -18, duration: 750 });
+          map.easeTo({ pitch: 46, bearing: -16, duration: 750 });
         }
       } else {
         map.setTerrain(null);
+        if (map.getLayer("layer-hillshade")) {
+          map.setPaintProperty(
+            "layer-hillshade",
+            "hillshade-exaggeration",
+            theme === "dark" ? 0.16 : 0.12
+          );
+        }
         if (prev3DRef.current) {
           map.easeTo({ pitch: 0, bearing: 0, duration: 650 });
         }
       }
       prev3DRef.current = is3D;
-    }, [is3D]);
+    }, [is3D, theme]);
 
     // Sync layer visibility & zonasi opacity & theme paint colors
     useEffect(() => {
@@ -836,7 +876,7 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
         map.setPaintProperty(
           "layer-hillshade",
           "hillshade-exaggeration",
-          theme === "dark" ? 0.28 : 0.22
+          is3D ? (theme === "dark" ? 0.26 : 0.22) : theme === "dark" ? 0.16 : 0.12
         );
       }
 
@@ -873,8 +913,8 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
         const desktop = window.innerWidth >= 860;
         map.flyTo({
           center: [item.lng, item.lat],
-          zoom: Math.max(map.getZoom(), 15.8),
-          pitch: propsRef.current.is3D ? 54 : 0,
+          zoom: Math.max(map.getZoom(), 15.6),
+          pitch: propsRef.current.is3D ? 46 : 0,
           bearing: propsRef.current.is3D ? -14 : 0,
           padding: {
             top: 84,
@@ -882,7 +922,7 @@ export const MapCanvas3D = forwardRef<MapCanvas3DHandle, MapCanvas3DProps>(
             left: desktop ? 390 : 20,
             right: 20,
           },
-          duration: 950,
+          duration: 900,
           essential: true,
         });
       },
