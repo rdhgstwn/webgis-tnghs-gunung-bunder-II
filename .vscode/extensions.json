@@ -1,7 +1,8 @@
 {
   "recommendations": [
     "EditorConfig.EditorConfig",
+    "dbaeumer.vscode-eslint",
     "esbenp.prettier-vscode",
-    "ritwickdey.LiveServer"
+    "bradlc.vscode-tailwindcss"
   ]
 }
