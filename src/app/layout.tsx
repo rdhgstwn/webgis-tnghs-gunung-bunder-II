@@ -39,6 +39,10 @@ export const metadata: Metadata = {
   title: "Peta Wisata 3D & Jalur Trekking Gunung Bunder II | TNGHS",
   description:
     "WebGIS 3D interaktif sebaran 23 objek wisata, 27 penginapan, jalur trekking, dan zonasi kawasan Blok Gunung Bunder II, Taman Nasional Gunung Halimun Salak (Data KP 2023).",
+  alternates: {
+    canonical: "/",
+  },
+  robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: "https://webgis.rdhgstwn.my.id/",
@@ -48,7 +52,7 @@ export const metadata: Metadata = {
       "WebGIS 3D interaktif sebaran objek wisata, penginapan, jalur trekking, dan zonasi Blok Gunung Bunder II, TNGHS (Data KP 2023).",
     images: [
       {
-        url: "/assets/images/preview.png",
+        url: "/assets/images/og-preview.jpg",
         width: 1200,
         height: 630,
         alt: "Tampilan WebGIS 3D Interaktif Blok Gunung Bunder II, Taman Nasional Gunung Halimun Salak",
@@ -61,7 +65,24 @@ export const metadata: Metadata = {
     title: "Peta Wisata 3D & Jalur Trekking Gunung Bunder II | TNGHS",
     description:
       "WebGIS 3D interaktif sebaran objek wisata, penginapan, jalur trekking, dan zonasi Blok Gunung Bunder II, TNGHS.",
-    images: ["/assets/images/preview.png"],
+    images: ["/assets/images/og-preview.jpg"],
+  },
+};
+
+const WEBGIS_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "WebGIS 3D Gunung Bunder II — TNGHS",
+  url: "https://webgis.rdhgstwn.my.id",
+  applicationCategory: "TravelApplication",
+  operatingSystem: "All",
+  inLanguage: ["id-ID", "en-US"],
+  description:
+    "Portal WebGIS 2D/3D interaktif sebaran 23 objek wisata, 27 penginapan, 15 titik jalur trekking, dan zonasi Blok Gunung Bunder II, Taman Nasional Gunung Halimun Salak.",
+  author: {
+    "@type": "Person",
+    name: "Ridho Gustiawan",
+    url: "https://rdhgstwn.my.id",
   },
 };
 
@@ -78,6 +99,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBGIS_JSON_LD) }}
+        />
       </head>
       <body className="bg-bg text-ink antialiased">
         <ThemeProvider>
