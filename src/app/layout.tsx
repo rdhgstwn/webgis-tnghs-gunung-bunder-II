@@ -35,13 +35,13 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://webgis-tnghs-gunung-bunder-ii.vercel.app"),
+  metadataBase: new URL("https://webgis.rdhgstwn.my.id"),
   title: "Peta Wisata 3D & Jalur Trekking Gunung Bunder II | TNGHS",
   description:
     "WebGIS 3D interaktif sebaran 23 objek wisata, 27 penginapan, jalur trekking, dan zonasi kawasan Blok Gunung Bunder II, Taman Nasional Gunung Halimun Salak (Data KP 2023).",
   openGraph: {
     type: "website",
-    url: "https://webgis-tnghs-gunung-bunder-ii.vercel.app/",
+    url: "https://webgis.rdhgstwn.my.id/",
     siteName: "WebGIS TNGHS Gunung Bunder II",
     title: "Peta Wisata 3D & Jalur Trekking Gunung Bunder II | TNGHS",
     description:

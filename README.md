@@ -11,7 +11,7 @@
 
 WebGIS 2D/3D interaktif berbasis **Next.js 16 + MapLibre GL JS v5** untuk menjelajahi sebaran objek wisata alam, penginapan, jalur trekking, dan zonasi kawasan di **Blok Gunung Bunder II, Resort Gunung Salak II, Taman Nasional Gunung Halimun Salak (TNGHS)**, Kabupaten Bogor, Jawa Barat.
 
-**[Buka Live Demo](https://webgis-tnghs-gunung-bunder-ii.vercel.app/)** · **[Website Personal (rdhgstwn.vercel.app)](https://rdhgstwn.vercel.app)**
+**[Buka Live Demo](https://webgis.rdhgstwn.my.id/)** · **[Website Personal (rdhgstwn.my.id)](https://rdhgstwn.my.id)**
 
 ![Pratinjau WebGIS 2D/3D TNGHS Blok Gunung Bunder II](public/assets/images/preview.png)
 
@@ -106,4 +106,4 @@ npm run start
 
 * **Kode sumber** proyek ini dirilis di bawah [Lisensi MIT](LICENSE).
 * **Data spasial & peta dasar** mengikuti atribusi penyedia aslinya: Balai Taman Nasional Gunung Halimun Salak (zonasi kawasan), OpenStreetMap / OpenFreeMap, AWS Terrain Tiles, dan Esri.
-* Dikembangkan oleh [Ridho Gustiawan](https://rdhgstwn.vercel.app) ([@rdhgstwn](https://github.com/rdhgstwn)).
+* Dikembangkan oleh [Ridho Gustiawan](https://rdhgstwn.my.id) ([@rdhgstwn](https://github.com/rdhgstwn)).

@@ -59,7 +59,7 @@ export function TopGlassHeader({
         {/* Left: Ecosystem Back-Link (rdhgstwn.dev) + Area Title */}
         <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <a
-            href={`https://rdhgstwn.vercel.app/${lang}`}
+            href={`https://rdhgstwn.my.id/${lang}`}
             target="_blank"
             rel="noopener noreferrer"
             title={t.backPortfolioTitle}
